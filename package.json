@@ -1,0 +1,33 @@
+{
+  "name": "omniskill-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": "build/app.cjs",
+  "description": "Local AI agent for OmniRoute with GitHub skill installs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "setup": "node scripts/setup.js",
+    "check": "node --check server/index.js && node --check server/agent.js && node --check server/skills.js && node --check server/github.js && node --check server/omniroute.js && node --check server/paths.js && node --check server/autostart.js",
+    "build:exe": "node scripts/build-exe.js node22-win-x64",
+    "build:exe:test": "node scripts/build-exe.js node22-linux-x64"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.26.3",
+    "esbuild": "^0.25.12"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "skills/**/*"
+    ]
+  }
+}
