@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OmniSkill Agent</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e9ebe3'/%3E%3Crect x='9' y='12' width='14' height='3' rx='1.5' fill='%231e3f35'/%3E%3Crect x='9' y='18' width='9' height='3' rx='1.5' fill='%23b6470e'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside id="side">
+      <header class="brand">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <h1>OmniSkill</h1>
+          <p id="statusText">checking OmniRoute…</p>
+        </div>
+      </header>
+
+      <section class="block shelf">
+        <div class="block-head">
+          <h2>Skills <span id="skillCount" class="count">0</span></h2>
+          <button id="refreshSkills" class="link" title="Reload the list">reload</button>
+        </div>
+        <input id="skillFilter" placeholder="Filter skills" autocomplete="off" spellcheck="false" />
+        <ul id="skillList" class="skill-list"></ul>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>Add skills</h2></div>
+        <form id="installForm" class="row">
+          <input id="repoInput" placeholder="owner/repo" autocomplete="off" spellcheck="false" />
+          <button type="submit">Install</button>
+        </form>
+        <p id="installMsg" class="hint"></p>
+
+        <form id="searchForm" class="row">
+          <input id="searchInput" placeholder="Search GitHub" autocomplete="off" />
+          <button type="submit" class="ghost">Find</button>
+        </form>
+        <div id="searchResults" class="results"></div>
+      </section>
+
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="body">
+          <label>Endpoint
+            <input id="baseUrl" placeholder="http://localhost:20128/v1" spellcheck="false" />
+          </label>
+          <label>Model
+            <input id="model" placeholder="auto" spellcheck="false" />
+          </label>
+          <label>OmniRoute API key
+            <input id="apiKey" type="password" placeholder="leave empty if keyless" />
+          </label>
+          <label>GitHub token <span class="hint">optional, 5000 req/h</span>
+            <input id="githubToken" type="password" placeholder="ghp_…" />
+          </label>
+          <label class="check">
+            <input id="allowShell" type="checkbox" />
+            <span>Allow shell commands in the workspace</span>
+          </label>
+          <button id="saveSettings" class="wide">Save settings</button>
+          <p id="settingsMsg" class="hint"></p>
+        </div>
+      </details>
+    </aside>
+
+    <main id="main">
+      <header class="topbar">
+        <span id="modelBadge">auto</span>
+        <span class="right"><span id="toolBadge">idle</span></span>
+      </header>
+      <div id="messages" class="messages">
+        <div class="empty" id="empty">
+          <h2>Your local agent is ready.</h2>
+          <p>It talks to OmniRoute, so it uses your connected providers and falls back when one is full.</p>
+          <p>Add a skill on the left, or ask me to find one on GitHub.</p>
+          <div class="chips">
+            <button data-prompt="What can you do? List my skills.">What can you do?</button>
+            <button data-prompt="Search GitHub for a popular skills repo and install it.">Find a skill</button>
+            <button data-prompt="Write a file in my workspace called notes.md with a plan for today.">Write a file</button>
+          </div>
+        </div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="input" rows="1" placeholder="Ask the agent…" title="Enter sends. Shift+Enter adds a new line."></textarea>
+        <button id="send" type="submit">Send</button>
+        <button id="stop" type="button" hidden>Stop</button>
+      </form>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
